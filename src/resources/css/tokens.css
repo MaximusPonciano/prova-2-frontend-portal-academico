@@ -1,0 +1,16 @@
+:root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-subtle: #f2f2f2;
+    --border: #e0e0e0;
+    --border-strong: #111111;
+    --ink: #111111;
+    --ink-muted: #595959;
+    --accent: #d9261c;
+    --accent-hover: #b51d15;
+    --success: #0f766e;
+    --danger: #b91c1c;
+    --radius: 2px;
+    --font-sans: 'Helvetica Neue', Arial, system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
