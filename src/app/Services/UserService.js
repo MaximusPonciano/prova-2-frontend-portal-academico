@@ -9,6 +9,7 @@ import CourseModel from '../Models/CourseModel.js'
 import { createHttpError } from '../../utils/httpError.js'
 import { buildPaginatedResponse } from '../../utils/pagination.js'
 import SyncElasticJob from '../Jobs/SyncElasticJob.js'
+import CacheService from './CacheService.js'
 
 const SYNC_ELASTIC_QUEUE = 'sync-elastic'
 
@@ -95,6 +96,7 @@ const UserService = {
         })
 
         const safeUser = sanitizeUser(createdUser)
+        await CacheService.invalidatePrefix('users')
         await dispatchUserSync(safeUser)
         return safeUser
     },
@@ -150,6 +152,7 @@ const UserService = {
 
         await user.update(updates)
         const safeUser = sanitizeUser(user)
+        await CacheService.invalidatePrefix('users')
         await dispatchUserSync(safeUser)
         return safeUser
     },
@@ -191,6 +194,7 @@ const UserService = {
             await removeFileIfExists(previousPath)
         }
 
+        await CacheService.invalidatePrefix('users')
         return sanitizeUser(user)
     },
 
