@@ -27,6 +27,20 @@ const getPool = () => {
 
 const postgres = {
     query: (sql, params = []) => getPool().query(sql, params),
+    withTransaction: async (callback) => {
+        const client = await getPool().connect()
+        try {
+            await client.query('BEGIN')
+            const result = await callback(client)
+            await client.query('COMMIT')
+            return result
+        } catch (error) {
+            await client.query('ROLLBACK')
+            throw error
+        } finally {
+            client.release()
+        }
+    },
     close: async () => {
         if (!state.pool) {
             return
