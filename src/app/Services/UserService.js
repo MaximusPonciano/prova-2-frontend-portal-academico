@@ -7,6 +7,7 @@ import UserModel from '../Models/UserModel.js'
 import AddressModel from '../Models/AddressModel.js'
 import CourseModel from '../Models/CourseModel.js'
 import { createHttpError } from '../../utils/httpError.js'
+import { buildPaginatedResponse } from '../../utils/pagination.js'
 
 const BCRYPT_SALT_ROUNDS = 10
 const ALLOWED_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp']
@@ -44,6 +45,22 @@ const removeFileIfExists = async (filePath) => {
 }
 
 const UserService = {
+    async listPaginated({ page, limit, offset }) {
+        const { count, rows } = await UserModel.findAndCountAll({
+            attributes: { exclude: ['password'] },
+            order: [['id', 'ASC']],
+            limit,
+            offset
+        })
+
+        return buildPaginatedResponse({
+            page,
+            limit,
+            total: count,
+            data: rows.map((row) => sanitizeUser(row))
+        })
+    },
+
     async register({ name, email, password }) {
         const normalizedEmail = email.trim().toLowerCase()
         const existingUser = await UserModel.findOne({ where: { email: normalizedEmail } })
