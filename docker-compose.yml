@@ -17,6 +17,37 @@ services:
         aliases:
           - postgres_host
 
+  rabbitmq-container:
+    image: rabbitmq:3.13.1-management-alpine
+    restart: unless-stopped
+    # Apenas painel de gerenciamento 15672 publicado (documentado no README); porta AMQP 5672 fechada ao host
+    ports:
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq-volume:/var/lib/rabbitmq
+    networks:
+      data-network:
+        aliases:
+          - rabbitmq_host
+
+  elasticsearch-container:
+    image: elasticsearch:9.5.5
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    # Sem "ports": Elasticsearch isolado exclusivamente na data-network
+    volumes:
+      - elastic-volume:/usr/share/elasticsearch/data
+    networks:
+      data-network:
+        aliases:
+          - elasticsearch_host
+
   nodeweb-container:
     build:
       context: .
@@ -31,9 +62,15 @@ services:
       - nodemodules-volume:/app/node_modules
     depends_on:
       - postgres-container
+      - rabbitmq-container
+      - elasticsearch-container
     environment:
       POSTGRES_HOST: postgres_host
       POSTGRES_PORT: 5432
+      RABBITMQ_HOST: rabbitmq_host
+      RABBITMQ_PORT: 5672
+      ELASTIC_HOST: elasticsearch_host
+      ELASTIC_PORT: 9200
     restart: unless-stopped
     networks:
       edge-network:
@@ -42,6 +79,33 @@ services:
       data-network:
         aliases:
           - nodeweb_host
+
+  nodeworkersyncelastic-container:
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+    command: ["nodemon", "_worker.js", "--queue", "sync-elastic"]
+    env_file:
+      - .env
+      - .env.docker
+    volumes:
+      - ./src:/app
+      - nodemodules-volume:/app/node_modules
+    depends_on:
+      - rabbitmq-container
+      - elasticsearch-container
+    environment:
+      POSTGRES_HOST: postgres_host
+      POSTGRES_PORT: 5432
+      RABBITMQ_HOST: rabbitmq_host
+      RABBITMQ_PORT: 5672
+      ELASTIC_HOST: elasticsearch_host
+      ELASTIC_PORT: 9200
+    restart: unless-stopped
+    networks:
+      data-network:
+        aliases:
+          - nodeworkersyncelastic_host
 
   nodecommand-container:
     build:
@@ -59,9 +123,15 @@ services:
       - nodemodules-volume:/app/node_modules
     depends_on:
       - postgres-container
+      - rabbitmq-container
+      - elasticsearch-container
     environment:
       POSTGRES_HOST: postgres_host
       POSTGRES_PORT: 5432
+      RABBITMQ_HOST: rabbitmq_host
+      RABBITMQ_PORT: 5672
+      ELASTIC_HOST: elasticsearch_host
+      ELASTIC_PORT: 9200
     networks:
       data-network:
         aliases:
