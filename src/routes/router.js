@@ -1,12 +1,23 @@
 import { Router } from 'express'
 import postgres from '../database/connections/postgres.js'
 import AuthMiddleware from '../app/Http/Middlewares/AuthMiddleware.js'
-import LoginController from '../app/Http/Controllers/LoginController.js'
-import RegisterUserController from '../app/Http/Controllers/RegisterUserController.js'
-import GetMeController from '../app/Http/Controllers/GetMeController.js'
-import UpdateMeController from '../app/Http/Controllers/UpdateMeController.js'
-import UploadMyPictureController from '../app/Http/Controllers/UploadMyPictureController.js'
-import GetMyPictureController from '../app/Http/Controllers/GetMyPictureController.js'
+import LoginController from '../app/Http/Controllers/Auth/LoginController.js'
+import RegisterUserController from '../app/Http/Controllers/Auth/RegisterUserController.js'
+import GetMeController from '../app/Http/Controllers/Me/GetMeController.js'
+import UpdateMeController from '../app/Http/Controllers/Me/UpdateMeController.js'
+import UploadMyPictureController from '../app/Http/Controllers/Me/UploadMyPictureController.js'
+import GetMyPictureController from '../app/Http/Controllers/Me/GetMyPictureController.js'
+import ListUsersController from '../app/Http/Controllers/Users/ListUsersController.js'
+import ListMyAddressesController from '../app/Http/Controllers/Addresses/ListMyAddressesController.js'
+import CreateMyAddressController from '../app/Http/Controllers/Addresses/CreateMyAddressController.js'
+import UpdateMyAddressController from '../app/Http/Controllers/Addresses/UpdateMyAddressController.js'
+import DeleteMyAddressController from '../app/Http/Controllers/Addresses/DeleteMyAddressController.js'
+import ListCoursesController from '../app/Http/Controllers/Courses/ListCoursesController.js'
+import CreateCourseController from '../app/Http/Controllers/Courses/CreateCourseController.js'
+import UpdateCourseController from '../app/Http/Controllers/Courses/UpdateCourseController.js'
+import DeleteCourseController from '../app/Http/Controllers/Courses/DeleteCourseController.js'
+import SyncMyCoursesController from '../app/Http/Controllers/Enrollments/SyncMyCoursesController.js'
+import DeleteMyCourseController from '../app/Http/Controllers/Enrollments/DeleteMyCourseController.js'
 
 const router = Router()
 
@@ -43,5 +54,24 @@ router.get('/me', GetMeController)
 router.put('/me', UpdateMeController)
 router.post('/me/picture', UploadMyPictureController)
 router.get('/me/picture', GetMyPictureController)
+
+// Enderecos 1xN do usuario autenticado
+router.get('/me/addresses', ListMyAddressesController)
+router.post('/me/addresses', CreateMyAddressController)
+router.put('/me/addresses/:id', UpdateMyAddressController)
+router.delete('/me/addresses/:id', DeleteMyAddressController)
+
+// Matricula NxN do usuario autenticado
+router.post('/me/courses', SyncMyCoursesController)
+router.delete('/me/courses/:courseId', DeleteMyCourseController)
+
+// Diretorio paginado de usuarios
+router.get('/users', ListUsersController)
+
+// CRUD paginado de cursos
+router.get('/courses', ListCoursesController)
+router.post('/courses', CreateCourseController)
+router.put('/courses/:id', UpdateCourseController)
+router.delete('/courses/:id', DeleteCourseController)
 
 export default router
