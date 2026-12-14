@@ -7,6 +7,8 @@ import { useAuthGuard } from '../hooks/useAuthGuard'
 import { useAxios } from '../hooks/useAxios'
 import { useDebounce } from '../hooks/useDebounce'
 import { Header } from '../components/Header'
+import { Avatar } from '../components/Avatar'
+import { SearchIcon } from '../components/Icons'
 import { StatusFeedback } from '../components/StatusFeedback'
 
 const PAGE_LIMIT = 10
@@ -49,35 +51,38 @@ function SearchPage() {
     const isEmpty = !isLoading && !error && results.length === 0
 
     return (
-        <>
-            <Header activePage="search" />
+        <Header activePage="search">
             <main className="page-container">
                 <div className="page-header">
                     <div>
-                        <h1 className="page-title">Busca no Elasticsearch</h1>
+                        <h1 className="page-title">Busca de Usuários</h1>
                         <p className="page-subtitle">
-                            Busca com tolerância a erro de digitação (
-                            <span className="mono">fuzziness</span>) e debounce de{' '}
-                            <span className="mono">{DEBOUNCE_DELAY_MS}ms</span>.
+                            Encontre rapidamente alunos por nome ou e-mail com tolerância a erros de
+                            digitação.
                         </p>
                     </div>
-                    <span className="badge-mono">Resultados: {total}</span>
+                    <span className="badge badge--mono">Resultados: {total}</span>
                 </div>
 
                 <section className="panel" aria-label="Filtro de busca">
                     <div className="field">
                         <label className="field__label" htmlFor="search-input">
-                            Buscar usuário por nome ou e-mail
+                            Pesquisar por nome ou e-mail
                         </label>
-                        <input
-                            id="search-input"
-                            type="search"
-                            className="field__input"
-                            placeholder="Digite um nome ou e-mail (ex.: Maximus, Ana, teste@)..."
-                            value={query}
-                            onChange={(event) => setQuery(event.target.value)}
-                            autoFocus
-                        />
+                        <div className="search-field">
+                            <span className="search-field__icon">
+                                <SearchIcon size={18} />
+                            </span>
+                            <input
+                                id="search-input"
+                                type="search"
+                                className="field__input search-field__input"
+                                placeholder="Digite um nome ou e-mail (ex.: Maximus, Ana, teste@)..."
+                                value={query}
+                                onChange={(event) => setQuery(event.target.value)}
+                                autoFocus
+                            />
+                        </div>
                     </div>
                 </section>
 
@@ -86,7 +91,7 @@ function SearchPage() {
                         isLoading={isLoading}
                         error={error}
                         isEmpty={isEmpty}
-                        loadingMessage="Consultando Elasticsearch..."
+                        loadingMessage="Buscando usuários..."
                         emptyMessage="Nenhum usuário encontrado para o termo informado."
                     />
 
@@ -97,7 +102,7 @@ function SearchPage() {
                                     <thead>
                                         <tr>
                                             <th>ID</th>
-                                            <th>Nome</th>
+                                            <th>Usuário</th>
                                             <th>E-mail</th>
                                         </tr>
                                     </thead>
@@ -105,7 +110,14 @@ function SearchPage() {
                                         {results.map((user) => (
                                             <tr key={user.id}>
                                                 <td className="mono">#{user.id}</td>
-                                                <td>{user.name}</td>
+                                                <td>
+                                                    <div className="user-cell">
+                                                        <Avatar name={user.name} />
+                                                        <span className="user-cell__name">
+                                                            {user.name}
+                                                        </span>
+                                                    </div>
+                                                </td>
                                                 <td className="mono">{user.email}</td>
                                             </tr>
                                         ))}
@@ -114,8 +126,8 @@ function SearchPage() {
                             </div>
 
                             <div className="pagination-bar">
-                                <span className="field__hint">
-                                    Página {page} · Total: {total} registros
+                                <span className="field__hint mono">
+                                    Página {page} · {total} registros
                                 </span>
                                 <div className="toolbar-actions">
                                     <button
@@ -140,7 +152,7 @@ function SearchPage() {
                     )}
                 </div>
             </main>
-        </>
+        </Header>
     )
 }
 

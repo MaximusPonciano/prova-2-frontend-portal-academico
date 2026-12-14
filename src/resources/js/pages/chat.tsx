@@ -12,6 +12,7 @@ import { getErrorMessage } from '../api/_clientApi'
 import { useAuthGuard } from '../hooks/useAuthGuard'
 import { useAxios } from '../hooks/useAxios'
 import { Header } from '../components/Header'
+import { SendIcon } from '../components/Icons'
 import { StatusFeedback } from '../components/StatusFeedback'
 import type {
     ChatMessage,
@@ -194,23 +195,22 @@ function ChatPage() {
     const enrolledCourses = profile?.courses ?? []
     const activeCourse = enrolledCourses.find((course) => course.id === activeRoomId) ?? null
     const connectionBadgeClass = isSocketConnected
-        ? 'badge-mono badge-hit'
-        : 'badge-mono badge-miss'
+        ? 'badge badge--mono badge--success'
+        : 'badge badge--mono badge--warning'
 
     return (
-        <>
-            <Header activePage="chat" />
+        <Header activePage="chat">
             <main className="page-container">
                 <div className="page-header">
                     <div>
                         <h1 className="page-title">Chat da Sala</h1>
                         <p className="page-subtitle">
-                            Tempo real via Socket.IO + RabbitMQ fanout; gravação assíncrona via{' '}
-                            <span className="mono">SaveMessageJob</span>.
+                            Converse em tempo real com os colegas matriculados nas suas turmas.
                         </p>
                     </div>
                     <span className={connectionBadgeClass}>
-                        WS: {isSocketConnected ? 'CONECTADO' : 'DESCONECTADO'}
+                        <span className="badge__dot" aria-hidden="true" />
+                        {isSocketConnected ? 'Conectado' : 'Desconectado'}
                     </span>
                 </div>
 
@@ -218,13 +218,13 @@ function ChatPage() {
                     isLoading={isLoadingProfile}
                     error={profileError}
                     isEmpty={!isLoadingProfile && !profileError && enrolledCourses.length === 0}
-                    emptyMessage="Você não está matriculado em nenhum curso. Acesse Matrícula (V7) para entrar em uma sala."
+                    emptyMessage="Você não está matriculado em nenhum curso. Acesse Matrícula para entrar em uma sala."
                 />
 
                 {!isLoadingProfile && !profileError && enrolledCourses.length > 0 && (
                     <div className="chat-grid">
                         <aside className="panel" aria-label="Salas disponíveis e usuários online">
-                            <h2 className="field__label">Minhas salas (N×N)</h2>
+                            <h2 className="section-heading">Minhas salas</h2>
                             <div className="room-list">
                                 {enrolledCourses.map((course) => {
                                     const isActive = course.id === activeRoomId
@@ -238,34 +238,43 @@ function ChatPage() {
                                             className={btnClass}
                                             onClick={() => handleSelectRoom(course.id)}
                                         >
-                                            <span className="mono">#{course.id}</span> ·{' '}
-                                            {course.name}
+                                            <span className="mono">#{course.id}</span>
+                                            <span>{course.name}</span>
                                         </button>
                                     )
                                 })}
                             </div>
 
-                            <h2 className="field__label" style={{ marginTop: '1.5rem' }}>
-                                Online na sala ({onlineUsers.length})
-                            </h2>
-                            <ul className="online-list">
-                                {onlineUsers.map((user) => (
-                                    <li key={user.userId}>
-                                        <span className="online-dot" aria-hidden="true" />
-                                        {user.userName}
-                                    </li>
-                                ))}
-                            </ul>
+                            <div className="online-section">
+                                <h2 className="section-heading">Online ({onlineUsers.length})</h2>
+                                <ul className="online-list">
+                                    {onlineUsers.map((user) => (
+                                        <li key={user.userId}>
+                                            <span className="online-dot" aria-hidden="true" />
+                                            <span>{user.userName}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         </aside>
 
-                        <section className="panel" aria-label="Mensagens da sala">
-                            <h2 className="field__label" style={{ marginBottom: '0.75rem' }}>
-                                {activeCourse ? `Sala: ${activeCourse.name}` : 'Selecione uma sala'}
-                            </h2>
+                        <section className="panel chat-panel" aria-label="Mensagens da sala">
+                            <div className="chat-panel__header">
+                                <h2 className="section-heading" style={{ marginBottom: 0 }}>
+                                    {activeCourse ? activeCourse.name : 'Selecione uma sala'}
+                                </h2>
+                                {activeCourse && (
+                                    <span className="badge badge--mono">
+                                        Sala #{activeCourse.id}
+                                    </span>
+                                )}
+                            </div>
 
                             {chatError && (
-                                <div className="alert alert--error" role="alert">
-                                    {chatError}
+                                <div style={{ padding: '0.75rem 1.25rem 0' }}>
+                                    <div className="alert alert--error" role="alert">
+                                        {chatError}
+                                    </div>
                                 </div>
                             )}
 
@@ -298,45 +307,48 @@ function ChatPage() {
                                                     {formatTime(msg.createdAt)}
                                                 </span>
                                             </div>
-                                            <p>{msg.text}</p>
+                                            <p className="chat-item__body">{msg.text}</p>
                                         </article>
                                     )
                                 })}
                                 <div ref={messagesEndRef} />
                             </div>
 
-                            <div className="typing-indicator" aria-live="polite">
-                                {typingUserName ? `${typingUserName} está digitando…` : ''}
-                            </div>
+                            <div className="chat-footer">
+                                <div className="typing-indicator" aria-live="polite">
+                                    {typingUserName ? `${typingUserName} está digitando…` : ''}
+                                </div>
 
-                            <form className="chat-compose" onSubmit={handleSendMessage}>
-                                <label className="field__label" htmlFor="chat-input" hidden>
-                                    Mensagem
-                                </label>
-                                <input
-                                    id="chat-input"
-                                    type="text"
-                                    className="field__input"
-                                    placeholder="Escreva sua mensagem na sala..."
-                                    value={draftText}
-                                    onChange={handleDraftChange}
-                                    disabled={!isSocketConnected || !activeRoomId}
-                                />
-                                <button
-                                    type="submit"
-                                    className="btn btn-primary"
-                                    disabled={
-                                        !isSocketConnected || !activeRoomId || !draftText.trim()
-                                    }
-                                >
-                                    Enviar
-                                </button>
-                            </form>
+                                <form className="chat-compose" onSubmit={handleSendMessage}>
+                                    <label className="sr-only" htmlFor="chat-input">
+                                        Mensagem
+                                    </label>
+                                    <input
+                                        id="chat-input"
+                                        type="text"
+                                        className="field__input"
+                                        placeholder="Escreva sua mensagem na sala..."
+                                        value={draftText}
+                                        onChange={handleDraftChange}
+                                        disabled={!isSocketConnected || !activeRoomId}
+                                    />
+                                    <button
+                                        type="submit"
+                                        className="btn btn-primary"
+                                        disabled={
+                                            !isSocketConnected || !activeRoomId || !draftText.trim()
+                                        }
+                                    >
+                                        <SendIcon size={16} />
+                                        <span>Enviar</span>
+                                    </button>
+                                </form>
+                            </div>
                         </section>
                     </div>
                 )}
             </main>
-        </>
+        </Header>
     )
 }
 
