@@ -48,6 +48,15 @@ services:
         aliases:
           - elasticsearch_host
 
+  redis-container:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    # Sem "ports": Redis isolado exclusivamente na data-network
+    networks:
+      data-network:
+        aliases:
+          - redis_host
+
   nodeweb-container:
     build:
       context: .
@@ -64,6 +73,7 @@ services:
       - postgres-container
       - rabbitmq-container
       - elasticsearch-container
+      - redis-container
     environment:
       POSTGRES_HOST: postgres_host
       POSTGRES_PORT: 5432
@@ -71,6 +81,8 @@ services:
       RABBITMQ_PORT: 5672
       ELASTIC_HOST: elasticsearch_host
       ELASTIC_PORT: 9200
+      REDIS_HOST: redis_host
+      REDIS_PORT: 6379
     restart: unless-stopped
     networks:
       edge-network:
@@ -125,6 +137,7 @@ services:
       - postgres-container
       - rabbitmq-container
       - elasticsearch-container
+      - redis-container
     environment:
       POSTGRES_HOST: postgres_host
       POSTGRES_PORT: 5432
@@ -132,6 +145,8 @@ services:
       RABBITMQ_PORT: 5672
       ELASTIC_HOST: elasticsearch_host
       ELASTIC_PORT: 9200
+      REDIS_HOST: redis_host
+      REDIS_PORT: 6379
     networks:
       data-network:
         aliases:
