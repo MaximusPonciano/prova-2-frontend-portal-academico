@@ -172,6 +172,98 @@ services:
         aliases:
           - nodewebsocket_host
 
+  nodemcp-container:
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+    command: ["nodemon", "_mcp.js", "--transport", "http", "--port", "3003"]
+    env_file:
+      - .env
+      - .env.docker
+    volumes:
+      - ./src:/app
+      - nodemodules-volume:/app/node_modules
+    depends_on:
+      - postgres-container
+      - elasticsearch-container
+      - redis-container
+    environment:
+      POSTGRES_HOST: postgres_host
+      POSTGRES_PORT: 5432
+      ELASTIC_HOST: elasticsearch_host
+      ELASTIC_PORT: 9200
+      REDIS_HOST: redis_host
+      REDIS_PORT: 6379
+      RABBITMQ_HOST: rabbitmq_host
+      RABBITMQ_PORT: 5672
+    ports:
+      - "${MCP_PORT:-3003}:3003"
+    restart: unless-stopped
+    networks:
+      edge-network:
+        aliases:
+          - nodemcp_host
+      data-network:
+        aliases:
+          - nodemcp_host
+
+  prometheus-container:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    depends_on:
+      - nodeweb-container
+    # Sem "ports": Prometheus coleta /metrics exclusivamente pela data-network
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-volume:/prometheus
+    networks:
+      data-network:
+        aliases:
+          - prometheus_host
+
+  grafana-container:
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    depends_on:
+      - prometheus-container
+    ports:
+      - "${GRAFANA_PORT:-3002}:3000"
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-volume:/var/lib/grafana
+    networks:
+      edge-network:
+        aliases:
+          - grafana_host
+      data-network:
+        aliases:
+          - grafana_host
+
+  nodevitehmr-container:
+    build:
+      context: .
+      dockerfile: docker/node-vite-compiler/Dockerfile
+    command: ["npx", "vite", "--host"]
+    profiles:
+      - dev
+    env_file:
+      - .env.docker
+    volumes:
+      - ./src/resources:/app/resources
+      - ./src/vite.config.js:/app/vite.config.js:ro
+      - nodemodules-volume:/app/node_modules
+    ports:
+      - "5172:5172"
+    restart: unless-stopped
+    networks:
+      - edge-network
+
   nodecommand-container:
     build:
       context: .
