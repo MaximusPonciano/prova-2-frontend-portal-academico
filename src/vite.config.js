@@ -27,7 +27,10 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 index: path.resolve(__dirname, 'resources/index.html'),
-                login: path.resolve(__dirname, 'resources/login.html')
+                login: path.resolve(__dirname, 'resources/login.html'),
+                users: path.resolve(__dirname, 'resources/users.html'),
+                profile: path.resolve(__dirname, 'resources/profile.html'),
+                picture: path.resolve(__dirname, 'resources/picture.html')
             },
             output: {
                 assetFileNames: 'assets/[name].[hash][extname]',
