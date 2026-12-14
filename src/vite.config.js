@@ -30,7 +30,10 @@ export default defineConfig({
                 login: path.resolve(__dirname, 'resources/login.html'),
                 users: path.resolve(__dirname, 'resources/users.html'),
                 profile: path.resolve(__dirname, 'resources/profile.html'),
-                picture: path.resolve(__dirname, 'resources/picture.html')
+                picture: path.resolve(__dirname, 'resources/picture.html'),
+                addresses: path.resolve(__dirname, 'resources/addresses.html'),
+                courses: path.resolve(__dirname, 'resources/courses.html'),
+                enrollments: path.resolve(__dirname, 'resources/enrollments.html')
             },
             output: {
                 assetFileNames: 'assets/[name].[hash][extname]',
