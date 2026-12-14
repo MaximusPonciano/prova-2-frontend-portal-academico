@@ -1,0 +1,7 @@
+node_modules/
+src/node_modules/
+src/public/
+public/
+package-lock.json
+src/package-lock.json
+.agents/
