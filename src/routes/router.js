@@ -20,6 +20,7 @@ import SyncMyCoursesController from '../app/Http/Controllers/Enrollments/SyncMyC
 import DeleteMyCourseController from '../app/Http/Controllers/Enrollments/DeleteMyCourseController.js'
 import SearchUsersController from '../app/Http/Controllers/Search/SearchUsersController.js'
 import ListCourseMessagesController from '../app/Http/Controllers/Messages/ListCourseMessagesController.js'
+import GetMetricsController from '../app/Http/Controllers/Metrics/GetMetricsController.js'
 
 const router = Router()
 
@@ -40,9 +41,7 @@ router.get('/health', async (_request, response) => {
 })
 
 // Endpoint interno para o Prometheus (bloqueado externamente no Nginx com 404)
-router.get('/metrics', (_request, response) => {
-    return response.status(200).type('text/plain').send('# metrics placeholder\n')
-})
+router.get('/metrics', GetMetricsController)
 
 // Rotas publicas
 router.post('/login', LoginController)

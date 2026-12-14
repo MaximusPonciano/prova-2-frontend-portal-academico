@@ -1,4 +1,5 @@
 import redis from '../../database/connections/redis.js'
+import { cacheHitsTotal, cacheMissesTotal } from '../../utils/metrics.js'
 
 const DEFAULT_TTL_SECONDS = 60
 
@@ -58,12 +59,14 @@ const CacheService = {
         const cached = await CacheService.getJson(key)
 
         if (cached !== null) {
+            cacheHitsTotal.inc()
             return {
                 data: cached,
                 cacheStatus: 'HIT'
             }
         }
 
+        cacheMissesTotal.inc()
         const freshData = await fetcher()
         await CacheService.setJson(key, freshData, ttlSeconds)
 
