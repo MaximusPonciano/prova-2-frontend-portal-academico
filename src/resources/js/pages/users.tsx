@@ -6,6 +6,8 @@ import { listUsers } from '../api/userApi'
 import { useAuthGuard } from '../hooks/useAuthGuard'
 import { useAxios } from '../hooks/useAxios'
 import { Header } from '../components/Header'
+import { Avatar } from '../components/Avatar'
+import { RefreshIcon } from '../components/Icons'
 import { StatusFeedback } from '../components/StatusFeedback'
 import type { CacheStatus } from '../types/pagination'
 
@@ -13,12 +15,12 @@ const PAGE_LIMIT = 10
 
 const getCacheBadgeClass = (status: CacheStatus): string => {
     if (status === 'HIT') {
-        return 'badge-mono badge-hit'
+        return 'badge badge--mono badge--success'
     }
     if (status === 'MISS') {
-        return 'badge-mono badge-miss'
+        return 'badge badge--mono badge--warning'
     }
-    return 'badge-mono'
+    return 'badge badge--mono badge--neutral'
 }
 
 function UsersPage() {
@@ -57,18 +59,18 @@ function UsersPage() {
     const isEmpty = !isLoading && !error && users.length === 0
 
     return (
-        <>
-            <Header activePage="users" />
+        <Header activePage="users">
             <main className="page-container">
                 <div className="page-header">
                     <div>
                         <h1 className="page-title">Diretório de Usuários</h1>
                         <p className="page-subtitle">
-                            Listagem paginada do portal com indicador de cache Redis.
+                            Consulte os participantes cadastrados no portal com paginação e cache.
                         </p>
                     </div>
                     <div className="toolbar-actions">
                         <span className={getCacheBadgeClass(cacheStatus)}>
+                            <span className="badge__dot" aria-hidden="true" />
                             X-Cache: {cacheStatus ?? '—'}
                         </span>
                         <button
@@ -77,7 +79,8 @@ function UsersPage() {
                             onClick={handleRefresh}
                             disabled={isLoading}
                         >
-                            Atualizar
+                            <RefreshIcon size={15} />
+                            <span>Atualizar</span>
                         </button>
                     </div>
                 </div>
@@ -96,7 +99,7 @@ function UsersPage() {
                                 <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>Nome</th>
+                                        <th>Usuário</th>
                                         <th>E-mail</th>
                                         <th>Foto</th>
                                     </tr>
@@ -105,9 +108,26 @@ function UsersPage() {
                                     {users.map((user) => (
                                         <tr key={user.id}>
                                             <td className="mono">#{user.id}</td>
-                                            <td>{user.name}</td>
+                                            <td>
+                                                <div className="user-cell">
+                                                    <Avatar name={user.name} />
+                                                    <span className="user-cell__name">
+                                                        {user.name}
+                                                    </span>
+                                                </div>
+                                            </td>
                                             <td className="mono">{user.email}</td>
-                                            <td className="mono">{user.picture ?? 'sem foto'}</td>
+                                            <td>
+                                                <span
+                                                    className={
+                                                        user.picture
+                                                            ? 'badge badge--success'
+                                                            : 'badge badge--neutral'
+                                                    }
+                                                >
+                                                    {user.picture ? 'Enviada' : 'Sem foto'}
+                                                </span>
+                                            </td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -115,8 +135,8 @@ function UsersPage() {
                         </div>
 
                         <div className="pagination-bar">
-                            <span className="field__hint">
-                                Página {page} · Total: {total} usuários
+                            <span className="field__hint mono">
+                                Página {page} · {total} usuários
                             </span>
                             <div className="toolbar-actions">
                                 <button
@@ -140,7 +160,7 @@ function UsersPage() {
                     </>
                 )}
             </main>
-        </>
+        </Header>
     )
 }
 

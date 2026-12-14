@@ -8,6 +8,7 @@ import { fetchMyPictureBlob, uploadMyPicture } from '../api/userApi'
 import { getErrorMessage } from '../api/_clientApi'
 import { useAuthGuard } from '../hooks/useAuthGuard'
 import { Header } from '../components/Header'
+import { UploadIcon } from '../components/Icons'
 import { StatusFeedback } from '../components/StatusFeedback'
 
 const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp']
@@ -151,23 +152,21 @@ function PicturePage() {
     }
 
     return (
-        <>
-            <Header activePage="picture" />
+        <Header activePage="picture">
             <main className="page-container">
                 <div className="page-header">
                     <div>
                         <h1 className="page-title">Minha Foto</h1>
                         <p className="page-subtitle">
-                            Upload autenticado via <span className="mono">FormData</span> e download
-                            seguro em <span className="mono">blob</span>.
+                            Envie ou atualize sua foto de perfil com pré-visualização imediata.
                         </p>
                     </div>
                 </div>
 
                 <div className="media-grid">
                     <section className="panel" aria-labelledby="current-photo-title">
-                        <h2 id="current-photo-title" className="field__label">
-                            Foto atual no servidor
+                        <h2 id="current-photo-title" className="section-heading">
+                            Foto atual
                         </h2>
 
                         <StatusFeedback
@@ -189,7 +188,7 @@ function PicturePage() {
                     </section>
 
                     <section className="panel" aria-labelledby="upload-photo-title">
-                        <h2 id="upload-photo-title" className="field__label">
+                        <h2 id="upload-photo-title" className="section-heading">
                             Enviar nova foto
                         </h2>
 
@@ -206,27 +205,30 @@ function PicturePage() {
                         )}
 
                         <form className="form-stack" onSubmit={handleUploadSubmit} noValidate>
-                            <div className="field">
-                                <label className="field__label" htmlFor="picture-file">
-                                    Arquivo de imagem
-                                </label>
+                            <label className="dropzone" htmlFor="picture-file">
+                                <UploadIcon size={24} />
+                                <span className="dropzone__title">
+                                    {selectedFile
+                                        ? selectedFile.name
+                                        : 'Clique para selecionar uma imagem'}
+                                </span>
+                                <span className="field__hint">
+                                    Formatos aceitos: {ALLOWED_EXTENSIONS.join(', ')} (máx. 5 MB)
+                                </span>
                                 <input
                                     ref={fileInputRef}
                                     id="picture-file"
                                     type="file"
                                     accept=".jpg,.jpeg,.png,.gif,.webp"
-                                    className="field__input"
+                                    className="dropzone__input"
                                     onChange={handleFileChange}
                                     disabled={isUploading}
                                 />
-                                <span className="field__hint">
-                                    Formatos aceitos: {ALLOWED_EXTENSIONS.join(', ')} (máx. 5 MB)
-                                </span>
-                            </div>
+                            </label>
 
                             {previewUrl && (
                                 <div>
-                                    <span className="field__hint">Preview antes do envio:</span>
+                                    <span className="field__hint">Pré-visualização:</span>
                                     <div className="avatar-frame">
                                         <img
                                             src={previewUrl}
@@ -243,14 +245,14 @@ function PicturePage() {
                                     className="btn btn-primary"
                                     disabled={isUploading || !selectedFile}
                                 >
-                                    {isUploading ? 'Enviando...' : 'Enviar foto'}
+                                    {isUploading ? 'Enviando...' : 'Salvar foto'}
                                 </button>
                             </div>
                         </form>
                     </section>
                 </div>
             </main>
-        </>
+        </Header>
     )
 }
 

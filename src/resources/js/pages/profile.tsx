@@ -8,6 +8,7 @@ import { getErrorMessage } from '../api/_clientApi'
 import { useAuthGuard } from '../hooks/useAuthGuard'
 import { useAxios } from '../hooks/useAxios'
 import { Header } from '../components/Header'
+import { Avatar } from '../components/Avatar'
 import { StatusFeedback } from '../components/StatusFeedback'
 
 function ProfilePage() {
@@ -67,15 +68,14 @@ function ProfilePage() {
     const addressesCount = data?.addresses?.length ?? 0
 
     return (
-        <>
-            <Header activePage="profile" />
+        <Header activePage="profile">
             <main className="page-container">
                 <div className="page-header">
                     <div>
                         <h1 className="page-title">Meu Perfil</h1>
                         <p className="page-subtitle">
-                            API Contextual: seus dados são resolvidos exclusivamente pelo cookie{' '}
-                            <span className="mono">auth_token</span>.
+                            Mantenha seus dados pessoais atualizados e acompanhe o resumo da sua
+                            conta.
                         </p>
                     </div>
                 </div>
@@ -84,8 +84,40 @@ function ProfilePage() {
 
                 {!isLoading && !error && data && (
                     <>
+                        <section className="panel" aria-label="Resumo da conta">
+                            <div className="profile-banner">
+                                <div className="profile-identity">
+                                    <Avatar name={data.name} size="lg" />
+                                    <div>
+                                        <div className="profile-identity__name">{data.name}</div>
+                                        <div className="profile-identity__email mono">
+                                            {data.email}
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="/picture.html" className="btn btn-sm">
+                                    Alterar foto
+                                </a>
+                            </div>
+
+                            <div className="meta-list">
+                                <div className="meta-item">
+                                    <div className="meta-item__label">Identificador</div>
+                                    <div className="meta-item__value mono">#{data.id}</div>
+                                </div>
+                                <div className="meta-item">
+                                    <div className="meta-item__label">Endereços cadastrados</div>
+                                    <div className="meta-item__value mono">{addressesCount}</div>
+                                </div>
+                                <div className="meta-item">
+                                    <div className="meta-item__label">Cursos matriculados</div>
+                                    <div className="meta-item__value mono">{coursesCount}</div>
+                                </div>
+                            </div>
+                        </section>
+
                         <section className="panel" aria-labelledby="profile-form-title">
-                            <h2 id="profile-form-title" className="field__label">
+                            <h2 id="profile-form-title" className="section-heading">
                                 Editar dados pessoais
                             </h2>
 
@@ -144,27 +176,10 @@ function ProfilePage() {
                                 </div>
                             </form>
                         </section>
-
-                        <section className="panel" aria-label="Resumo da conta">
-                            <div className="meta-list">
-                                <div className="meta-item">
-                                    <div className="meta-item__label">ID DO USUÁRIO</div>
-                                    <div className="meta-item__value mono">#{data.id}</div>
-                                </div>
-                                <div className="meta-item">
-                                    <div className="meta-item__label">ENDEREÇOS CADASTRADOS</div>
-                                    <div className="meta-item__value mono">{addressesCount}</div>
-                                </div>
-                                <div className="meta-item">
-                                    <div className="meta-item__label">CURSOS MATRICULADOS</div>
-                                    <div className="meta-item__value mono">{coursesCount}</div>
-                                </div>
-                            </div>
-                        </section>
                     </>
                 )}
             </main>
-        </>
+        </Header>
     )
 }
 

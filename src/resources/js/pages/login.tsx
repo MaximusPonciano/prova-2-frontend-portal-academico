@@ -91,106 +91,149 @@ function LoginPage() {
     const submitLabel = isLoading ? 'Processando...' : isRegisterMode ? 'Criar conta' : 'Entrar'
 
     return (
-        <main className="auth-shell">
-            <section className="auth-panel" aria-labelledby="auth-heading">
-                <div className="site-header__brand">
-                    <span className="site-header__mark" aria-hidden="true" />
-                    <h1 id="auth-heading" className="page-title">
-                        Portal Acadêmico
+        <main className="auth-split">
+            <section className="auth-brand-pane" aria-label="Apresentação do Portal Acadêmico">
+                <div className="brand-mark brand-mark--inverse">
+                    <span className="brand-mark__badge" aria-hidden="true">
+                        PA
+                    </span>
+                    <span>Portal Acadêmico</span>
+                </div>
+
+                <div className="auth-brand-pane__copy">
+                    <h1 className="auth-brand-pane__title">
+                        Sua vida acadêmica organizada em um só lugar.
                     </h1>
-                </div>
-                <p className="page-subtitle">
-                    Acesso autenticado via cookie <span className="mono">auth_token</span>.
-                </p>
-
-                <div className="auth-tabs" role="tablist" aria-label="Modo de acesso">
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={!isRegisterMode}
-                        className={loginTabClass}
-                        onClick={handleSelectLogin}
-                    >
-                        Entrar
-                    </button>
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={isRegisterMode}
-                        className={registerTabClass}
-                        onClick={handleSelectRegister}
-                    >
-                        Criar conta
-                    </button>
+                    <p className="auth-brand-pane__desc">
+                        Gerencie seus cursos, matrículas, dados pessoais e converse em tempo real
+                        com as turmas em que você está inscrito.
+                    </p>
+                    <ul className="auth-feature-list">
+                        <li className="auth-feature-item">
+                            <span className="auth-feature-dot" aria-hidden="true" />
+                            <span>Diretório de alunos e busca inteligente por nome ou e-mail</span>
+                        </li>
+                        <li className="auth-feature-item">
+                            <span className="auth-feature-dot" aria-hidden="true" />
+                            <span>Gestão de cursos, endereços e matrículas integradas</span>
+                        </li>
+                        <li className="auth-feature-item">
+                            <span className="auth-feature-dot" aria-hidden="true" />
+                            <span>Salas de chat em tempo real exclusivas por turma</span>
+                        </li>
+                    </ul>
                 </div>
 
-                {error && (
-                    <div className="alert alert--error" role="alert">
-                        {error}
-                    </div>
-                )}
+                <div className="auth-brand-pane__foot">UNIFAAT · Portal Acadêmico 2026</div>
+            </section>
 
-                {successMessage && (
-                    <div className="alert alert--success" role="status">
-                        {successMessage}
-                    </div>
-                )}
+            <section className="auth-form-pane" aria-labelledby="auth-heading">
+                <div className="auth-card">
+                    <h2 id="auth-heading" className="auth-card__title">
+                        {isRegisterMode ? 'Crie sua conta' : 'Bem-vindo de volta'}
+                    </h2>
+                    <p className="auth-card__subtitle">
+                        {isRegisterMode
+                            ? 'Preencha seus dados para acessar o portal.'
+                            : 'Informe seu e-mail e senha para continuar.'}
+                    </p>
 
-                <form className="form-stack" onSubmit={handleSubmit} noValidate>
-                    {isRegisterMode && (
+                    <div className="auth-tabs" role="tablist" aria-label="Modo de acesso">
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={!isRegisterMode}
+                            className={loginTabClass}
+                            onClick={handleSelectLogin}
+                        >
+                            Entrar
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={isRegisterMode}
+                            className={registerTabClass}
+                            onClick={handleSelectRegister}
+                        >
+                            Criar conta
+                        </button>
+                    </div>
+
+                    {error && (
+                        <div className="alert alert--error" role="alert">
+                            {error}
+                        </div>
+                    )}
+
+                    {successMessage && (
+                        <div className="alert alert--success" role="status">
+                            {successMessage}
+                        </div>
+                    )}
+
+                    <form className="form-stack" onSubmit={handleSubmit} noValidate>
+                        {isRegisterMode && (
+                            <div className="field">
+                                <label className="field__label" htmlFor="name">
+                                    Nome completo
+                                </label>
+                                <input
+                                    id="name"
+                                    type="text"
+                                    className="field__input"
+                                    placeholder="Ex.: Ana Paula Ferreira"
+                                    value={name}
+                                    onChange={(event) => setName(event.target.value)}
+                                    autoComplete="name"
+                                    disabled={isLoading}
+                                    required
+                                />
+                            </div>
+                        )}
+
                         <div className="field">
-                            <label className="field__label" htmlFor="name">
-                                Nome completo
+                            <label className="field__label" htmlFor="email">
+                                E-mail
                             </label>
                             <input
-                                id="name"
-                                type="text"
+                                id="email"
+                                type="email"
                                 className="field__input"
-                                value={name}
-                                onChange={(event) => setName(event.target.value)}
-                                autoComplete="name"
+                                placeholder="nome@exemplo.com"
+                                value={email}
+                                onChange={(event) => setEmail(event.target.value)}
+                                autoComplete="email"
                                 disabled={isLoading}
                                 required
                             />
                         </div>
-                    )}
 
-                    <div className="field">
-                        <label className="field__label" htmlFor="email">
-                            E-mail
-                        </label>
-                        <input
-                            id="email"
-                            type="email"
-                            className="field__input"
-                            value={email}
-                            onChange={(event) => setEmail(event.target.value)}
-                            autoComplete="email"
+                        <div className="field">
+                            <label className="field__label" htmlFor="password">
+                                Senha
+                            </label>
+                            <input
+                                id="password"
+                                type="password"
+                                className="field__input"
+                                placeholder="••••••••"
+                                value={password}
+                                onChange={(event) => setPassword(event.target.value)}
+                                autoComplete={isRegisterMode ? 'new-password' : 'current-password'}
+                                disabled={isLoading}
+                                required
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="btn btn-primary btn-full"
                             disabled={isLoading}
-                            required
-                        />
-                    </div>
-
-                    <div className="field">
-                        <label className="field__label" htmlFor="password">
-                            Senha
-                        </label>
-                        <input
-                            id="password"
-                            type="password"
-                            className="field__input"
-                            value={password}
-                            onChange={(event) => setPassword(event.target.value)}
-                            autoComplete={isRegisterMode ? 'new-password' : 'current-password'}
-                            disabled={isLoading}
-                            required
-                        />
-                    </div>
-
-                    <button type="submit" className="btn btn-primary" disabled={isLoading}>
-                        {submitLabel}
-                    </button>
-                </form>
+                        >
+                            {submitLabel}
+                        </button>
+                    </form>
+                </div>
             </section>
         </main>
     )
