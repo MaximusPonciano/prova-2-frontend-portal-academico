@@ -11,10 +11,7 @@ const __dirname = path.dirname(__filename)
 
 const program = new Command()
 
-program
-    .name('command')
-    .description('CLI do Portal Academico (Prova 2)')
-    .version('1.0.0')
+program.name('command').description('CLI do Portal Academico (Prova 2)').version('1.0.0')
 
 const commandsPath = path.join(__dirname, 'app', 'Commands')
 

@@ -84,8 +84,18 @@ const seedAddresses = async (client, userIdByEmail) => {
 
     const addresses = [
         { userId: testUserId, name: 'Av. Brasil, 1200', district: 'Centro', city: 'Atibaia' },
-        { userId: testUserId, name: 'Rua das Flores, 45', district: 'Alvinopolis', city: 'Atibaia' },
-        { userId: anaUserId, name: 'Rua Paulista, 890', district: 'Jardim Paulista', city: 'Braganca Paulista' }
+        {
+            userId: testUserId,
+            name: 'Rua das Flores, 45',
+            district: 'Alvinopolis',
+            city: 'Atibaia'
+        },
+        {
+            userId: anaUserId,
+            name: 'Rua Paulista, 890',
+            district: 'Jardim Paulista',
+            city: 'Braganca Paulista'
+        }
     ]
 
     for (const address of addresses) {

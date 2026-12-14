@@ -21,11 +21,9 @@ const AuthService = {
         }
 
         const expiresIn = Number(process.env.JWT_EXPIRES_IN || DEFAULT_JWT_EXPIRES_IN)
-        const token = jwt.sign(
-            { id: user.id, email: user.email },
-            process.env.JWT_SECRET,
-            { expiresIn }
-        )
+        const token = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, {
+            expiresIn
+        })
 
         return {
             token,

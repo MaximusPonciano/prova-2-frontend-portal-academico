@@ -47,10 +47,10 @@ export default {
                 console.log(`Executando migration: ${file}`)
                 await postgres.withTransaction(async (client) => {
                     await migration.up(client)
-                    await client.query(
-                        'INSERT INTO migrations (name, batch) VALUES ($1, $2)',
-                        [file, nextBatch]
-                    )
+                    await client.query('INSERT INTO migrations (name, batch) VALUES ($1, $2)', [
+                        file,
+                        nextBatch
+                    ])
                 })
                 console.log(`Migration concluida: ${file}`)
             }

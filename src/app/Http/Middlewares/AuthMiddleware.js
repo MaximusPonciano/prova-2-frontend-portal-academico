@@ -12,8 +12,7 @@ export default function AuthMiddleware(request, response, next) {
         request.userId = Number(decoded.id)
         return next()
     } catch (error) {
-        const message =
-            error?.name === 'TokenExpiredError' ? 'Token expirado' : 'Token inválido'
+        const message = error?.name === 'TokenExpiredError' ? 'Token expirado' : 'Token inválido'
         return response.status(401).json({ error: message })
     }
 }

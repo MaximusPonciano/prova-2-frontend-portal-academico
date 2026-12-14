@@ -19,13 +19,17 @@ const MIME_BY_EXTENSION = {
 }
 
 export function sanitizeUser(userInstance) {
-    const plain = typeof userInstance?.toJSON === 'function' ? userInstance.toJSON() : { ...userInstance }
+    const plain =
+        typeof userInstance?.toJSON === 'function' ? userInstance.toJSON() : { ...userInstance }
     const { password: _removed, ...safeUser } = plain
     return safeUser
 }
 
 const extractExtension = (fileName) => {
-    const ext = path.extname(fileName || '').replace('.', '').toLowerCase()
+    const ext = path
+        .extname(fileName || '')
+        .replace('.', '')
+        .toLowerCase()
     return ext
 }
 
@@ -141,7 +145,10 @@ const UserService = {
         await user.update({ picture: fileName })
 
         if (previousPicture) {
-            const previousPath = path.join(CONSTANTS.STORAGE_USERS_DIR, path.basename(previousPicture))
+            const previousPath = path.join(
+                CONSTANTS.STORAGE_USERS_DIR,
+                path.basename(previousPicture)
+            )
             await removeFileIfExists(previousPath)
         }
 
