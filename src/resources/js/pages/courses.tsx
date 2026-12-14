@@ -151,7 +151,6 @@ function CoursesPage() {
                     </div>
                     <div className="toolbar-actions">
                         <span className={getCacheBadgeClass(cacheStatus)}>
-                            <span className="badge__dot" aria-hidden="true" />
                             X-Cache: {cacheStatus ?? '—'}
                         </span>
                     </div>

@@ -209,7 +209,6 @@ function ChatPage() {
                         </p>
                     </div>
                     <span className={connectionBadgeClass}>
-                        <span className="badge__dot" aria-hidden="true" />
                         {isSocketConnected ? 'Conectado' : 'Desconectado'}
                     </span>
                 </div>
