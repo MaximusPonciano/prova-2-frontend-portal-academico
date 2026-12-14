@@ -2,6 +2,7 @@ import { Op } from 'sequelize'
 import CourseModel from '../Models/CourseModel.js'
 import { createHttpError } from '../../utils/httpError.js'
 import { buildPaginatedResponse } from '../../utils/pagination.js'
+import CacheService from './CacheService.js'
 
 const CourseService = {
     async listPaginated({ page, limit, offset }) {
@@ -27,11 +28,14 @@ const CourseService = {
             throw createHttpError(409, 'Já existe um curso cadastrado com este nome')
         }
 
-        return CourseModel.create({
+        const created = await CourseModel.create({
             name: normalizedName,
             professor: professor.trim(),
             description: description?.trim() ?? null
         })
+
+        await CacheService.invalidatePrefix('courses')
+        return created
     },
 
     async update(courseId, { name, professor, description }) {
@@ -68,6 +72,7 @@ const CourseService = {
         }
 
         await course.update(updates)
+        await CacheService.invalidatePrefix('courses')
         return course
     },
 
@@ -77,6 +82,8 @@ const CourseService = {
         if (deletedCount === 0) {
             throw createHttpError(404, 'Curso não encontrado')
         }
+
+        await CacheService.invalidatePrefix('courses')
     }
 }
 
