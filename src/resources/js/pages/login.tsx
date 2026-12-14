@@ -91,53 +91,30 @@ function LoginPage() {
     const submitLabel = isLoading ? 'Processando...' : isRegisterMode ? 'Criar conta' : 'Entrar'
 
     return (
-        <main className="auth-split">
-            <section className="auth-brand-pane" aria-label="Apresentação do Portal Acadêmico">
-                <div className="brand-mark brand-mark--inverse">
+        <div className="auth-page">
+            <header className="auth-header">
+                <div className="brand-mark">
                     <span className="brand-mark__badge" aria-hidden="true">
                         PA
                     </span>
                     <span>Portal Acadêmico</span>
                 </div>
+                <span className="auth-header__meta">UNIFAAT · 2026</span>
+            </header>
 
-                <div className="auth-brand-pane__copy">
-                    <h1 className="auth-brand-pane__title">
-                        Sua vida acadêmica organizada em um só lugar.
+            <main className="auth-center" aria-labelledby="auth-heading">
+                <div className="auth-intro">
+                    <h1 id="auth-heading" className="auth-intro__title">
+                        {isRegisterMode ? 'Cadastro de aluno' : 'Acesso ao Portal'}
                     </h1>
-                    <p className="auth-brand-pane__desc">
-                        Gerencie seus cursos, matrículas, dados pessoais e converse em tempo real
-                        com as turmas em que você está inscrito.
+                    <p className="auth-intro__subtitle">
+                        {isRegisterMode
+                            ? 'Informe seus dados institucionais para criar uma conta.'
+                            : 'Entre com seu e-mail e senha para consultar cursos, matrículas e turmas.'}
                     </p>
-                    <ul className="auth-feature-list">
-                        <li className="auth-feature-item">
-                            <span className="auth-feature-dot" aria-hidden="true" />
-                            <span>Diretório de alunos e busca inteligente por nome ou e-mail</span>
-                        </li>
-                        <li className="auth-feature-item">
-                            <span className="auth-feature-dot" aria-hidden="true" />
-                            <span>Gestão de cursos, endereços e matrículas integradas</span>
-                        </li>
-                        <li className="auth-feature-item">
-                            <span className="auth-feature-dot" aria-hidden="true" />
-                            <span>Salas de chat em tempo real exclusivas por turma</span>
-                        </li>
-                    </ul>
                 </div>
 
-                <div className="auth-brand-pane__foot">UNIFAAT · Portal Acadêmico 2026</div>
-            </section>
-
-            <section className="auth-form-pane" aria-labelledby="auth-heading">
-                <div className="auth-card">
-                    <h2 id="auth-heading" className="auth-card__title">
-                        {isRegisterMode ? 'Crie sua conta' : 'Bem-vindo de volta'}
-                    </h2>
-                    <p className="auth-card__subtitle">
-                        {isRegisterMode
-                            ? 'Preencha seus dados para acessar o portal.'
-                            : 'Informe seu e-mail e senha para continuar.'}
-                    </p>
-
+                <section className="auth-card">
                     <div className="auth-tabs" role="tablist" aria-label="Modo de acesso">
                         <button
                             type="button"
@@ -233,9 +210,14 @@ function LoginPage() {
                             {submitLabel}
                         </button>
                     </form>
-                </div>
-            </section>
-        </main>
+                </section>
+            </main>
+
+            <footer className="auth-footer">
+                <span>Secretaria Acadêmica Digital</span>
+                <span>Ambiente Autenticado</span>
+            </footer>
+        </div>
     )
 }
 
