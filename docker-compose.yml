@@ -1,0 +1,118 @@
+services:
+  postgres-container:
+    image: postgres:18
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      TZ: America/Sao_Paulo
+    # Sem "ports": banco isolado exclusivamente na data-network
+    volumes:
+      - postgres-volume:/var/lib/postgresql
+    networks:
+      data-network:
+        aliases:
+          - postgres_host
+
+  nodeweb-container:
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+    command: ["nodemon", "_web.js"]
+    env_file:
+      - .env
+      - .env.docker
+    volumes:
+      - ./src:/app
+      - storage-volume:/app/storage/users
+      - nodemodules-volume:/app/node_modules
+    depends_on:
+      - postgres-container
+    environment:
+      POSTGRES_HOST: postgres_host
+      POSTGRES_PORT: 5432
+    restart: unless-stopped
+    networks:
+      edge-network:
+        aliases:
+          - nodeweb_host
+      data-network:
+        aliases:
+          - nodeweb_host
+
+  nodecommand-container:
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+    command: ["node", "_command.js"]
+    profiles:
+      - cli
+    env_file:
+      - .env
+      - .env.docker
+    volumes:
+      - ./src:/app
+      - storage-volume:/app/storage/users
+      - nodemodules-volume:/app/node_modules
+    depends_on:
+      - postgres-container
+    environment:
+      POSTGRES_HOST: postgres_host
+      POSTGRES_PORT: 5432
+    networks:
+      data-network:
+        aliases:
+          - nodecommand_host
+
+  nodevitecompiler-container:
+    build:
+      context: .
+      dockerfile: docker/node-vite-compiler/Dockerfile
+    command: ["npx", "vite", "build", "--watch"]
+    volumes:
+      - public-volume:/app/public
+      - ./src/resources:/app/resources:ro
+      - ./src/vite.config.js:/app/vite.config.js:ro
+      - ./src/tsconfig.json:/app/tsconfig.json:ro
+      - nodemodules-volume:/app/node_modules
+    environment:
+      IS_CONTAINER: "TRUE"
+    restart: unless-stopped
+    # Isolado: nao participa de edge-network nem de data-network; apenas escreve em public-volume
+    network_mode: "none"
+
+  nginx-container:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "${NGINX_WEB_PORT:-8080}:${NGINX_PORT:-80}"
+    volumes:
+      - public-volume:/var/www/public:ro
+    depends_on:
+      - nodeweb-container
+      - nodevitecompiler-container
+    restart: unless-stopped
+    networks:
+      - edge-network
+
+networks:
+  edge-network:
+    driver: bridge
+  data-network:
+    driver: bridge
+
+volumes:
+  public-volume:
+  nodemodules-volume:
+  storage-volume:
+  postgres-volume:
+  elastic-volume:
+  rabbitmq-volume:
+  prometheus-volume:
+  grafana-volume:
