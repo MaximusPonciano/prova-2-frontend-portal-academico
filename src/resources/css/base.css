@@ -416,6 +416,69 @@ a {
     display: block;
 }
 
+.split-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 820px) {
+    .split-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.row-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.checkbox-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.checkbox-row:last-child {
+    border-bottom: none;
+}
+
+.checkbox-row--checked {
+    background-color: var(--surface-subtle);
+    border-left: 3px solid var(--accent);
+}
+
+.checkbox-row__input {
+    margin-top: 0.25rem;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+}
+
+.checkbox-row__title {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.checkbox-row__meta {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-top: 0.15rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
