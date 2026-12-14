@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import AuthService from '../../Services/AuthService.js'
-import { sendErrorResponse } from '../../../utils/httpError.js'
+import AuthService from '../../../Services/AuthService.js'
+import { sendErrorResponse } from '../../../../utils/httpError.js'
 
 const loginSchema = z.object({
     email: z.string().email('E-mail inválido'),

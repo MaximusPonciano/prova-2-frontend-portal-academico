@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import UserService from '../../Services/UserService.js'
-import { sendErrorResponse } from '../../../utils/httpError.js'
+import UserService from '../../../Services/UserService.js'
+import { sendErrorResponse } from '../../../../utils/httpError.js'
 
 const registerSchema = z.object({
     name: z.string().trim().min(2, 'Nome deve ter pelo menos 2 caracteres').max(150),

@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import UserService from '../../Services/UserService.js'
-import { sendErrorResponse } from '../../../utils/httpError.js'
+import UserService from '../../../Services/UserService.js'
+import { sendErrorResponse } from '../../../../utils/httpError.js'
 
 const updateMeSchema = z
     .object({
