@@ -19,6 +19,7 @@ import DeleteCourseController from '../app/Http/Controllers/Courses/DeleteCourse
 import SyncMyCoursesController from '../app/Http/Controllers/Enrollments/SyncMyCoursesController.js'
 import DeleteMyCourseController from '../app/Http/Controllers/Enrollments/DeleteMyCourseController.js'
 import SearchUsersController from '../app/Http/Controllers/Search/SearchUsersController.js'
+import ListCourseMessagesController from '../app/Http/Controllers/Messages/ListCourseMessagesController.js'
 
 const router = Router()
 
@@ -69,8 +70,9 @@ router.delete('/me/courses/:courseId', DeleteMyCourseController)
 // Diretorio paginado de usuarios
 router.get('/users', ListUsersController)
 
-// CRUD paginado de cursos
+// CRUD paginado de cursos e historico do chat da sala
 router.get('/courses', ListCoursesController)
+router.get('/courses/:id/messages', ListCourseMessagesController)
 router.post('/courses', CreateCourseController)
 router.put('/courses/:id', UpdateCourseController)
 router.delete('/courses/:id', DeleteCourseController)
