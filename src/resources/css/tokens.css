@@ -1,57 +1,46 @@
 :root {
-    /* Superficies e fundos */
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-subtle: #f1f5f9;
-    --surface-hover: #f8fafc;
-    --sidebar-bg: #ffffff;
-    --brand-dark: #0f172a;
-    --brand-dark-subtle: #1e293b;
+    /* Papel editorial e superficies planas (zero sombras) */
+    --bg: #f6f4ef;
+    --surface: #fcfbf8;
+    --sidebar-bg: #efece5;
+    --surface-subtle: #eae6dd;
+    --surface-hover: #f1eee7;
 
-    /* Bordas */
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
+    /* Filetes tipograficos */
+    --border: #ddd8ce;
+    --border-strong: #161616;
 
-    /* Tipografia e contraste (WCAG AA/AAA) */
-    --ink: #0f172a;
-    --ink-secondary: #334155;
-    --ink-muted: #64748b;
-    --ink-inverse: #f8fafc;
-    --ink-inverse-muted: #94a3b8;
+    /* Tinta e hierarquia */
+    --ink: #161616;
+    --ink-secondary: #3f3d38;
+    --ink-muted: #6e6a61;
 
-    /* Acento unico: Azul Editorial (#2563EB) */
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --accent-soft: #eff6ff;
-    --accent-border: #bfdbfe;
-    --accent-ring: rgba(37, 99, 235, 0.16);
+    /* Acento unico universitario: Verde Musgo (#1B4332) */
+    --accent: #1b4332;
+    --accent-hover: #143326;
+    --accent-soft: #e6efe9;
+    --accent-border: #b7d0c2;
 
-    /* Estados semanticos */
-    --success: #047857;
-    --success-soft: #ecfdf5;
-    --success-border: #a7f3d0;
-    --warning: #b45309;
-    --warning-soft: #fffbeb;
-    --warning-border: #fde68a;
-    --danger: #dc2626;
-    --danger-hover: #b91c1c;
-    --danger-soft: #fef2f2;
-    --danger-border: #fecaca;
+    /* Estados editoriais sobrios */
+    --success: #1b4332;
+    --success-soft: #e6efe9;
+    --success-border: #b7d0c2;
+    --warning: #7c4d12;
+    --warning-soft: #f5efe4;
+    --warning-border: #dfd0b8;
+    --danger: #8b2635;
+    --danger-hover: #6e1c28;
+    --danger-soft: #f7ecee;
+    --danger-border: #dfc0c5;
 
-    /* Geometria e elevacao sutil */
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --radius-full: 9999px;
+    /* Geometria editorial */
+    --radius: 2px;
 
-    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
-    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 10px 24px -4px rgba(15, 23, 42, 0.05);
-
-    /* Tipografia */
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Tipografia: Serif editorial + Sans limpa + Mono tecnica */
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Layout */
-    --sidebar-width: 256px;
+    --sidebar-width: 248px;
 }
