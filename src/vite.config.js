@@ -26,7 +26,8 @@ export default defineConfig({
         manifest: true,
         rollupOptions: {
             input: {
-                index: path.resolve(__dirname, 'resources/index.html')
+                index: path.resolve(__dirname, 'resources/index.html'),
+                login: path.resolve(__dirname, 'resources/login.html')
             },
             output: {
                 assetFileNames: 'assets/[name].[hash][extname]',
