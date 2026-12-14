@@ -1,0 +1,28 @@
+# Segredos e variáveis locais (NUNCA commitar .env)
+.env
+.env.*
+!.env.example
+!.env.docker
+
+# Dependências
+node_modules/
+src/node_modules/
+
+# Build gerado pelo Vite dentro do Docker (public-volume)
+public/
+src/public/
+
+# Uploads e logs locais
+src/storage/users/*
+!src/storage/users/.gitkeep
+src/logs/*
+!src/logs/.gitkeep
+*.log
+
+# Sistema operacional, IDE e customizações locais de agente
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.agents/
+AGENTS.md
