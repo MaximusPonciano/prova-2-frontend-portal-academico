@@ -33,7 +33,8 @@ export default defineConfig({
                 picture: path.resolve(__dirname, 'resources/picture.html'),
                 addresses: path.resolve(__dirname, 'resources/addresses.html'),
                 courses: path.resolve(__dirname, 'resources/courses.html'),
-                enrollments: path.resolve(__dirname, 'resources/enrollments.html')
+                enrollments: path.resolve(__dirname, 'resources/enrollments.html'),
+                search: path.resolve(__dirname, 'resources/search.html')
             },
             output: {
                 assetFileNames: 'assets/[name].[hash][extname]',
