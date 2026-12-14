@@ -16,12 +16,12 @@ const PAGE_LIMIT = 10
 
 const getCacheBadgeClass = (status: CacheStatus): string => {
     if (status === 'HIT') {
-        return 'badge-mono badge-hit'
+        return 'badge badge--mono badge--success'
     }
     if (status === 'MISS') {
-        return 'badge-mono badge-miss'
+        return 'badge badge--mono badge--warning'
     }
-    return 'badge-mono'
+    return 'badge badge--mono badge--neutral'
 }
 
 function CoursesPage() {
@@ -140,28 +140,26 @@ function CoursesPage() {
     const isEmpty = !isLoading && !error && courses.length === 0
 
     return (
-        <>
-            <Header activePage="courses" />
+        <Header activePage="courses">
             <main className="page-container">
                 <div className="page-header">
                     <div>
                         <h1 className="page-title">Cursos</h1>
                         <p className="page-subtitle">
-                            CRUD completo reaproveitando{' '}
-                            <span className="mono">createCrudApi&lt;Course&gt;</span> e{' '}
-                            <span className="mono">useAxios</span>.
+                            Gerencie o catálogo de disciplinas e professores do portal.
                         </p>
                     </div>
                     <div className="toolbar-actions">
                         <span className={getCacheBadgeClass(cacheStatus)}>
+                            <span className="badge__dot" aria-hidden="true" />
                             X-Cache: {cacheStatus ?? '—'}
                         </span>
                     </div>
                 </div>
 
                 <div className="split-grid">
-                    <section className="panel" aria-labelledby="course-form-heading">
-                        <h2 id="course-form-heading" className="field__label">
+                    <section className="panel panel--sticky" aria-labelledby="course-form-heading">
+                        <h2 id="course-form-heading" className="section-heading">
                             {isEditing ? `Editar curso #${editingId}` : 'Novo curso'}
                         </h2>
 
@@ -186,6 +184,7 @@ function CoursesPage() {
                                     id="course-name"
                                     type="text"
                                     className="field__input"
+                                    placeholder="Ex.: Engenharia de Software"
                                     value={name}
                                     onChange={(event) => setName(event.target.value)}
                                     disabled={isSaving}
@@ -201,6 +200,7 @@ function CoursesPage() {
                                     id="course-prof"
                                     type="text"
                                     className="field__input"
+                                    placeholder="Ex.: Prof. Luan Lourenço"
                                     value={professor}
                                     onChange={(event) => setProfessor(event.target.value)}
                                     disabled={isSaving}
@@ -216,6 +216,7 @@ function CoursesPage() {
                                     id="course-desc"
                                     rows={3}
                                     className="field__textarea"
+                                    placeholder="Resumo da ementa e objetivos..."
                                     value={description}
                                     onChange={(event) => setDescription(event.target.value)}
                                     disabled={isSaving}
@@ -275,7 +276,7 @@ function CoursesPage() {
                                                     <td>
                                                         <strong>{course.name}</strong>
                                                         {course.description && (
-                                                            <div className="checkbox-row__meta">
+                                                            <div className="course-card__meta">
                                                                 {course.description}
                                                             </div>
                                                         )}
@@ -312,8 +313,8 @@ function CoursesPage() {
                                 </div>
 
                                 <div className="pagination-bar">
-                                    <span className="field__hint">
-                                        Página {page} · Total: {total} cursos
+                                    <span className="field__hint mono">
+                                        Página {page} · {total} cursos
                                     </span>
                                     <div className="toolbar-actions">
                                         <button
@@ -339,7 +340,7 @@ function CoursesPage() {
                     </section>
                 </div>
             </main>
-        </>
+        </Header>
     )
 }
 

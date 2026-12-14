@@ -114,21 +114,20 @@ function AddressesPage() {
     const isEmpty = !isLoading && !error && addresses.length === 0
 
     return (
-        <>
-            <Header activePage="addresses" />
+        <Header activePage="addresses">
             <main className="page-container">
                 <div className="page-header">
                     <div>
                         <h1 className="page-title">Meus Endereços</h1>
                         <p className="page-subtitle">
-                            CRUD contextual 1×N em <span className="mono">/me/addresses</span>.
+                            Cadastre, edite ou remova os endereços vinculados à sua conta.
                         </p>
                     </div>
                 </div>
 
                 <div className="split-grid">
-                    <section className="panel" aria-labelledby="address-form-heading">
-                        <h2 id="address-form-heading" className="field__label">
+                    <section className="panel panel--sticky" aria-labelledby="address-form-heading">
+                        <h2 id="address-form-heading" className="section-heading">
                             {isEditing ? `Editar endereço #${editingId}` : 'Novo endereço'}
                         </h2>
 
@@ -153,6 +152,7 @@ function AddressesPage() {
                                     id="addr-name"
                                     type="text"
                                     className="field__input"
+                                    placeholder="Ex.: Rua das Flores, 120"
                                     value={name}
                                     onChange={(event) => setName(event.target.value)}
                                     disabled={isSaving}
@@ -168,6 +168,7 @@ function AddressesPage() {
                                     id="addr-district"
                                     type="text"
                                     className="field__input"
+                                    placeholder="Ex.: Centro"
                                     value={district}
                                     onChange={(event) => setDistrict(event.target.value)}
                                     disabled={isSaving}
@@ -183,6 +184,7 @@ function AddressesPage() {
                                     id="addr-city"
                                     type="text"
                                     className="field__input"
+                                    placeholder="Ex.: Atibaia"
                                     value={city}
                                     onChange={(event) => setCity(event.target.value)}
                                     disabled={isSaving}
@@ -240,7 +242,9 @@ function AddressesPage() {
                                         {addresses.map((address) => (
                                             <tr key={address.id}>
                                                 <td className="mono">#{address.id}</td>
-                                                <td>{address.name}</td>
+                                                <td>
+                                                    <strong>{address.name}</strong>
+                                                </td>
                                                 <td>{address.district}</td>
                                                 <td>{address.city}</td>
                                                 <td>
@@ -274,7 +278,7 @@ function AddressesPage() {
                     </section>
                 </div>
             </main>
-        </>
+        </Header>
     )
 }
 

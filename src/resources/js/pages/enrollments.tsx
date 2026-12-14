@@ -92,18 +92,17 @@ function EnrollmentsPage() {
     const isEmpty = !isLoading && !error && allCourses.length === 0
 
     return (
-        <>
-            <Header activePage="enrollments" />
+        <Header activePage="enrollments">
             <main className="page-container">
                 <div className="page-header">
                     <div>
                         <h1 className="page-title">Minha Matrícula</h1>
                         <p className="page-subtitle">
-                            Relação N×N (<span className="mono">user_courses</span>): os cursos
-                            selecionados liberam acesso às respectivas salas no Chat.
+                            Selecione os cursos em que deseja participar para liberar as respectivas
+                            salas no chat.
                         </p>
                     </div>
-                    <span className="badge-mono">Selecionados: {selectedIds.length}</span>
+                    <span className="badge badge--mono">Selecionados: {selectedIds.length}</span>
                 </div>
 
                 <StatusFeedback
@@ -127,27 +126,27 @@ function EnrollmentsPage() {
                             </div>
                         )}
 
-                        <div className="checkbox-list" role="group" aria-label="Cursos disponíveis">
+                        <div className="checkbox-grid" role="group" aria-label="Cursos disponíveis">
                             {allCourses.map((course) => {
                                 const isChecked = selectedIds.includes(course.id)
-                                const rowClass = isChecked
-                                    ? 'checkbox-row checkbox-row--checked'
-                                    : 'checkbox-row'
+                                const cardClass = isChecked
+                                    ? 'course-card course-card--checked'
+                                    : 'course-card'
                                 return (
-                                    <label key={course.id} className={rowClass}>
+                                    <label key={course.id} className={cardClass}>
                                         <input
                                             type="checkbox"
-                                            className="checkbox-row__input"
+                                            className="course-card__input"
                                             checked={isChecked}
                                             onChange={() => handleToggleCourse(course.id)}
                                             disabled={isSaving}
                                         />
                                         <div>
-                                            <div className="checkbox-row__title">
+                                            <div className="course-card__title">
                                                 <span className="mono">#{course.id}</span> ·{' '}
                                                 {course.name}
                                             </div>
-                                            <div className="checkbox-row__meta">
+                                            <div className="course-card__meta">
                                                 {course.professor}
                                                 {course.description
                                                     ? ` — ${course.description}`
@@ -167,7 +166,7 @@ function EnrollmentsPage() {
                     </form>
                 )}
             </main>
-        </>
+        </Header>
     )
 }
 
