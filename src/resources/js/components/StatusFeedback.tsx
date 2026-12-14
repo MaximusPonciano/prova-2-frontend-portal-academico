@@ -15,8 +15,10 @@ export function StatusFeedback({
 }: StatusFeedbackProps) {
     if (isLoading) {
         return (
-            <div className="status-box" aria-busy="true">
-                {loadingMessage}
+            <div className="skeleton-card" aria-busy="true" aria-label={loadingMessage}>
+                <div className="skeleton-line skeleton-line--title" />
+                <div className="skeleton-line" />
+                <div className="skeleton-line skeleton-line--short" />
             </div>
         )
     }
@@ -30,7 +32,7 @@ export function StatusFeedback({
     }
 
     if (isEmpty) {
-        return <div className="status-box">{emptyMessage}</div>
+        return <div className="empty-state">{emptyMessage}</div>
     }
 
     return null
