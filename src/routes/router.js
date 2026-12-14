@@ -18,6 +18,7 @@ import UpdateCourseController from '../app/Http/Controllers/Courses/UpdateCourse
 import DeleteCourseController from '../app/Http/Controllers/Courses/DeleteCourseController.js'
 import SyncMyCoursesController from '../app/Http/Controllers/Enrollments/SyncMyCoursesController.js'
 import DeleteMyCourseController from '../app/Http/Controllers/Enrollments/DeleteMyCourseController.js'
+import SearchUsersController from '../app/Http/Controllers/Search/SearchUsersController.js'
 
 const router = Router()
 
@@ -73,5 +74,8 @@ router.get('/courses', ListCoursesController)
 router.post('/courses', CreateCourseController)
 router.put('/courses/:id', UpdateCourseController)
 router.delete('/courses/:id', DeleteCourseController)
+
+// Busca no Elasticsearch
+router.get('/search/users', SearchUsersController)
 
 export default router

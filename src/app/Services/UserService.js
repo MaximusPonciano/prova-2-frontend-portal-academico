@@ -8,6 +8,24 @@ import AddressModel from '../Models/AddressModel.js'
 import CourseModel from '../Models/CourseModel.js'
 import { createHttpError } from '../../utils/httpError.js'
 import { buildPaginatedResponse } from '../../utils/pagination.js'
+import SyncElasticJob from '../Jobs/SyncElasticJob.js'
+
+const SYNC_ELASTIC_QUEUE = 'sync-elastic'
+
+const dispatchUserSync = async (safeUser) => {
+    try {
+        await SyncElasticJob.dispatch(SYNC_ELASTIC_QUEUE, {
+            action: 'index',
+            user: {
+                id: safeUser.id,
+                name: safeUser.name,
+                email: safeUser.email
+            }
+        })
+    } catch (error) {
+        console.error('Falha ao despachar SyncElasticJob:', error)
+    }
+}
 
 const BCRYPT_SALT_ROUNDS = 10
 const ALLOWED_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp']
@@ -76,7 +94,9 @@ const UserService = {
             password: passwordHash
         })
 
-        return sanitizeUser(createdUser)
+        const safeUser = sanitizeUser(createdUser)
+        await dispatchUserSync(safeUser)
+        return safeUser
     },
 
     async findMe(userId) {
@@ -129,7 +149,9 @@ const UserService = {
         }
 
         await user.update(updates)
-        return sanitizeUser(user)
+        const safeUser = sanitizeUser(user)
+        await dispatchUserSync(safeUser)
+        return safeUser
     },
 
     async updateMyPicture(userId, uploadedFile) {
